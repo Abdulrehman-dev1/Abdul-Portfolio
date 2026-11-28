@@ -84,7 +84,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 grain opacity-[0.05]" />
 
       <div className="relative mx-auto w-full max-w-6xl px-5">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
           <div className="min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}

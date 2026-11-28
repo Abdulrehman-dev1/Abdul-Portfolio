@@ -63,11 +63,8 @@
 
   --glow-soft: 0 0 15px oklch(0.89 0.29 138 / 0.3);
   --glow-strong: 0 0 40px oklch(0.89 0.29 138 / 0.45);
-  --gradient-mesh: radial-gradient(
-      60rem 40rem at 12% -10%,
-      oklch(0.89 0.29 138 / 0.16),
-      transparent 60%
-    ),
+  --gradient-mesh:
+    radial-gradient(60rem 40rem at 12% -10%, oklch(0.89 0.29 138 / 0.16), transparent 60%),
     radial-gradient(45rem 30rem at 92% 8%, oklch(0.89 0.29 138 / 0.08), transparent 60%),
     radial-gradient(50rem 40rem at 50% 110%, oklch(0.89 0.29 138 / 0.1), transparent 65%);
 }
@@ -83,6 +80,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -90,6 +88,7 @@
     color: var(--color-foreground);
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   ::selection {

@@ -62,7 +62,7 @@ export function HeroConsole() {
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto w-full max-w-lg lg:max-w-none"
+      className="relative mx-auto w-full min-w-0 max-w-lg lg:max-w-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
         setIsPaused(false);
@@ -86,17 +86,17 @@ export function HeroConsole() {
       {/* Ambient emerald halo behind console */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,oklch(0.89_0.29_138/0.22),transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute -inset-2 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,oklch(0.89_0.29_138/0.22),transparent_68%)] blur-2xl sm:-inset-6"
       />
 
       {/* Corner radar brackets */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-2.5 -left-2.5 h-6 w-6 rounded-tl-lg border-t-2 border-l-2 border-primary/55"
+        className="pointer-events-none absolute -top-2.5 -left-2.5 hidden h-6 w-6 rounded-tl-lg border-t-2 border-l-2 border-primary/55 sm:block"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-2.5 -bottom-2.5 h-6 w-6 rounded-br-lg border-r-2 border-b-2 border-primary/55"
+        className="pointer-events-none absolute -right-2.5 -bottom-2.5 hidden h-6 w-6 rounded-br-lg border-r-2 border-b-2 border-primary/55 sm:block"
       />
 
       <motion.div
@@ -123,17 +123,17 @@ export function HeroConsole() {
         />
 
         {/* Window Chrome */}
-        <div className="relative flex items-center justify-between border-b border-primary/15 bg-black/50 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-primary/85 shadow-[0_0_8px_oklch(0.89_0.29_138/0.8)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-primary/35" />
-            <span className="h-2.5 w-2.5 rounded-full bg-primary/20" />
-            <span className="ml-2 font-mono text-[11px] text-muted-foreground">
+        <div className="relative flex items-center justify-between gap-2 border-b border-primary/15 bg-black/50 px-3 py-2.5 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/85 shadow-[0_0_8px_oklch(0.89_0.29_138/0.8)]" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/35" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/20" />
+            <span className="ml-1 truncate font-mono text-[11px] text-muted-foreground sm:ml-2">
               abdulrehman@prod:~
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] text-primary">
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] text-primary">
             <span
               className="h-1.5 w-1.5 rounded-full bg-primary"
               style={{ animation: "pulse-dot 1.6s ease-in-out infinite" }}
@@ -144,7 +144,7 @@ export function HeroConsole() {
 
         {/* Interactive Console Tabs */}
         <div
-          className="relative flex items-center gap-1 border-b border-primary/10 bg-surface-1/60 px-3 py-2"
+          className="relative flex flex-wrap items-center gap-1 border-b border-primary/10 bg-surface-1/60 px-3 py-2"
           role="tablist"
           aria-label="Interactive developer telemetry tabs"
         >
@@ -161,7 +161,7 @@ export function HeroConsole() {
                   setActiveTab(id);
                 }}
                 className={cn(
-                  "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[11px] transition-colors",
+                  "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[10.5px] transition-colors sm:text-[11px]",
                   active
                     ? "text-primary-foreground font-semibold"
                     : "text-muted-foreground hover:text-primary",
@@ -182,7 +182,7 @@ export function HeroConsole() {
         </div>
 
         {/* Console Body */}
-        <div className="relative min-h-[275px] p-5 font-mono text-xs">
+        <div className="relative min-h-[275px] min-w-0 p-3.5 font-mono text-xs sm:p-5">
           {activeTab === "stack" ? (
             <motion.div
               key="stack"
@@ -191,13 +191,13 @@ export function HeroConsole() {
               transition={{ duration: 0.25 }}
               className="space-y-2 leading-relaxed"
             >
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground/80">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground/80">
                 <span>// production-architecture.ts</span>
-                <span className="inline-flex items-center gap-1 text-primary">
+                <span className="inline-flex shrink-0 items-center gap-1 text-primary">
                   <Cpu className="h-3 w-3" /> FULL STACK
                 </span>
               </div>
-              <pre className="overflow-x-auto rounded-lg border border-primary/15 bg-black/55 p-4 text-[11.5px] leading-6 text-muted-foreground">
+              <pre className="w-full whitespace-pre-wrap break-words rounded-lg border border-primary/15 bg-black/55 p-3 text-[11px] leading-6 text-muted-foreground sm:p-4 sm:text-[11.5px]">
                 <code>
                   <span className="text-primary">export const</span>{" "}
                   <span className="text-foreground">engineer</span> = {"{\n"}

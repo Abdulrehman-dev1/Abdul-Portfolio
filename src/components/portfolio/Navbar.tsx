@@ -42,55 +42,57 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "glass border-b border-primary/15" : "border-b border-transparent",
-      )}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link
-          to="/"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group flex items-center gap-2 font-mono text-sm"
-        >
-          <Terminal className="h-4 w-4 text-primary" />
-          <span className="font-semibold tracking-tight">
-            abdulrehman<span className="text-primary glow-text">.dev</span>
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.hash}
-              to="/"
-              hash={l.hash}
-              className="relative font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              {l.label}
-            </Link>
-          ))}
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          scrolled ? "glass border-b border-primary/15" : "border-b border-transparent",
+        )}
+      >
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Link
             to="/"
-            hash="contact"
-            className="rounded-md border border-primary/40 px-4 py-2 font-mono text-xs font-semibold text-primary transition-shadow hover:shadow-[0_0_22px_oklch(0.89_0.29_138/0.3)]"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="group flex items-center gap-2 font-mono text-sm"
           >
-            Hire Me
+            <Terminal className="h-4 w-4 text-primary" />
+            <span className="font-semibold tracking-tight">
+              abdulrehman<span className="text-primary glow-text">.dev</span>
+            </span>
           </Link>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          aria-controls="mobile-nav-drawer"
-          className="rounded-md border border-primary/25 p-2 text-primary md:hidden"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
-      </nav>
+          <div className="hidden items-center gap-8 md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.hash}
+                to="/"
+                hash={l.hash}
+                className="relative font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link
+              to="/"
+              hash="contact"
+              className="rounded-md border border-primary/40 px-4 py-2 font-mono text-xs font-semibold text-primary transition-shadow hover:shadow-[0_0_22px_oklch(0.89_0.29_138/0.3)]"
+            >
+              Hire Me
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            className="rounded-md border border-primary/25 p-2 text-primary md:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </nav>
+      </header>
 
       <AnimatePresence>
         {open ? (
@@ -98,7 +100,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm md:hidden"
             onClick={() => setOpen(false)}
           >
             <motion.aside
@@ -111,7 +113,7 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 26, stiffness: 240 }}
               onClick={(e) => e.stopPropagation()}
-              className="absolute right-0 top-0 h-full w-72 border-l border-primary/20 bg-surface-1 p-6"
+              className="absolute top-0 right-0 h-dvh w-72 overflow-y-auto border-l border-primary/20 bg-surface-1 p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs tracking-[0.25em] text-primary uppercase">
@@ -152,6 +154,6 @@ export function Navbar() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
