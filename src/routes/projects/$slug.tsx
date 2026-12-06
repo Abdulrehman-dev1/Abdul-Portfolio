@@ -88,7 +88,7 @@ function ProjectNotFound({ slug }: { slug: string }) {
             <Link
               to="/"
               hash="projects"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_24px_oklch(0.89_0.29_138/0.45)]"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_24px_rgba(96,165,250,0.38)]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Projects
@@ -255,7 +255,7 @@ function ProjectDetailPage() {
                 {project.role}
               </span>
               {project.status ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-[11px] font-medium text-amber-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-surface-2/80 px-3 py-1 font-mono text-[11px] font-medium text-primary">
                   <Clock className="h-3 w-3" />
                   {project.status}
                 </span>
@@ -315,7 +315,7 @@ function ProjectDetailPage() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_28px_oklch(0.89_0.29_138/0.45)]"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_28px_rgba(96,165,250,0.38)]"
                 >
                   Live Site
                   <ArrowUpRight className="h-4 w-4" />
@@ -323,7 +323,7 @@ function ProjectDetailPage() {
               ) : (
                 <a
                   href="#screenshots"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_28px_oklch(0.89_0.29_138/0.45)]"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_28px_rgba(96,165,250,0.38)]"
                 >
                   <Images className="h-4 w-4" />
                   View Screenshots

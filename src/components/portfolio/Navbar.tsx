@@ -46,7 +46,9 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled ? "glass border-b border-primary/15" : "border-b border-transparent",
+          scrolled
+            ? "border-b border-primary/15 bg-background/85 backdrop-blur-md shadow-[0_8px_32px_rgba(5,13,29,0.55)]"
+            : "border-b border-transparent",
         )}
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
@@ -55,8 +57,8 @@ export function Navbar() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="group flex items-center gap-2 font-mono text-sm"
           >
-            <Terminal className="h-4 w-4 text-primary" />
-            <span className="font-semibold tracking-tight">
+            <Terminal className="h-4 w-4 text-primary transition-transform duration-300 group-hover:scale-110" />
+            <span className="font-semibold tracking-tight text-foreground">
               abdulrehman<span className="text-primary glow-text">.dev</span>
             </span>
           </Link>
@@ -67,7 +69,7 @@ export function Navbar() {
                 key={l.hash}
                 to="/"
                 hash={l.hash}
-                className="relative font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+                className="relative py-1 font-mono text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 {l.label}
               </Link>
@@ -75,7 +77,7 @@ export function Navbar() {
             <Link
               to="/"
               hash="contact"
-              className="rounded-md border border-primary/40 px-4 py-2 font-mono text-xs font-semibold text-primary transition-shadow hover:shadow-[0_0_22px_oklch(0.89_0.29_138/0.3)]"
+              className="rounded-md border border-primary/35 bg-surface-2/70 px-4 py-2 font-mono text-xs font-semibold text-primary transition-all duration-200 hover:border-primary/70 hover:bg-surface-2 hover:shadow-[0_0_20px_rgba(96,165,250,0.22)]"
             >
               Hire Me
             </Link>

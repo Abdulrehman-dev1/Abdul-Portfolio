@@ -40,7 +40,7 @@ export function HeroConsole() {
   const glareY = useSpring(50, tiltSpring);
   const pulseStep = useMotionValue(0);
 
-  const glare = useMotionTemplate`radial-gradient(360px circle at ${glareX}% ${glareY}%, oklch(0.89 0.29 138 / 0.16), transparent 60%)`;
+  const glare = useMotionTemplate`radial-gradient(360px circle at ${glareX}% ${glareY}%, rgba(96, 165, 250, 0.14), transparent 60%)`;
 
   useEffect(() => {
     if (isPaused) return;
@@ -83,10 +83,10 @@ export function HeroConsole() {
         pulseStep.set(px);
       }}
     >
-      {/* Ambient emerald halo behind console */}
+      {/* Ambient midnight blue halo behind console */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-2 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,oklch(0.89_0.29_138/0.22),transparent_68%)] blur-2xl sm:-inset-6"
+        className="pointer-events-none absolute -inset-2 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,rgba(96,165,250,0.18),transparent_68%)] blur-2xl sm:-inset-6"
       />
 
       {/* Corner radar brackets */}
@@ -106,7 +106,7 @@ export function HeroConsole() {
           transformPerspective: 1100,
           transformStyle: "preserve-3d",
         }}
-        className="glass relative overflow-hidden rounded-2xl border border-primary/30 bg-surface-1/85 shadow-[0_0_50px_oklch(0.89_0.29_138/0.14)]"
+        className="glass relative overflow-hidden rounded-xl border border-primary/25 bg-surface-1/80 shadow-[0_0_50px_rgba(23,37,84,0.65)]"
       >
         <motion.div
           aria-hidden
@@ -118,14 +118,14 @@ export function HeroConsole() {
         <motion.div
           aria-hidden
           animate={{ y: ["-10%", "115%"] }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: "linear" }}
-          className="pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-primary/[0.06] to-transparent"
+          transition={{ duration: 7.5, repeat: Infinity, ease: "linear" }}
+          className="pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-primary/[0.045] to-transparent"
         />
 
         {/* Window Chrome */}
-        <div className="relative flex items-center justify-between gap-2 border-b border-primary/15 bg-black/50 px-3 py-2.5 sm:px-4 sm:py-3">
+        <div className="relative flex items-center justify-between gap-2 border-b border-primary/15 bg-background/70 px-3 py-2.5 sm:px-4 sm:py-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/85 shadow-[0_0_8px_oklch(0.89_0.29_138/0.8)]" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/85 shadow-[0_0_8px_rgba(96,165,250,0.75)]" />
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/35" />
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/20" />
             <span className="ml-1 truncate font-mono text-[11px] text-muted-foreground sm:ml-2">
@@ -133,10 +133,10 @@ export function HeroConsole() {
             </span>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] text-primary">
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/25 bg-surface-2/80 px-2.5 py-0.5 font-mono text-[10px] text-primary">
             <span
               className="h-1.5 w-1.5 rounded-full bg-primary"
-              style={{ animation: "pulse-dot 1.6s ease-in-out infinite" }}
+              style={{ animation: "pulse-dot 2s ease-in-out infinite" }}
             />
             {projects.length} SHIPPED
           </div>
@@ -252,7 +252,7 @@ export function HeroConsole() {
                       <motion.span
                         animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.15, 0.9] }}
                         transition={{ duration: 1.8, delay: idx * 0.35, repeat: Infinity }}
-                        className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_oklch(0.89_0.29_138)]"
+                        className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(96,165,250,0.85)]"
                       />
                       <div>
                         <p className="text-xs font-semibold text-foreground">{node.domain}</p>

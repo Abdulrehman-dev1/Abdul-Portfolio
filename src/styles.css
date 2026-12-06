@@ -38,35 +38,35 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0 0 0);
-  --foreground: oklch(1 0 0);
-  --surface-1: oklch(0.06 0 0);
-  --surface-2: oklch(0.13 0 0);
-  --surface-3: oklch(0.17 0 0);
-  --card: oklch(0.09 0 0);
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.09 0 0);
-  --popover-foreground: oklch(1 0 0);
-  --primary: oklch(0.89 0.29 138);
-  --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.17 0 0);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.17 0 0);
-  --muted-foreground: oklch(0.72 0.01 286);
-  --accent: oklch(0.89 0.29 138);
-  --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(0.62 0.23 27);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.89 0.29 138 / 20%);
-  --input: oklch(0.22 0 0);
-  --ring: oklch(0.89 0.29 138 / 50%);
+  --background: #050d1d;
+  --foreground: #f8fafc;
+  --surface-1: #0b1b42;
+  --surface-2: #172554;
+  --surface-3: #1e326b;
+  --card: #0b1b42;
+  --card-foreground: #f8fafc;
+  --popover: #0b1b42;
+  --popover-foreground: #f8fafc;
+  --primary: #60a5fa;
+  --primary-foreground: #050d1d;
+  --secondary: #172554;
+  --secondary-foreground: #f8fafc;
+  --muted: #0b1b42;
+  --muted-foreground: #94a3b8;
+  --accent: #60a5fa;
+  --accent-foreground: #050d1d;
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  --border: rgba(96, 165, 250, 0.18);
+  --input: #172554;
+  --ring: rgba(96, 165, 250, 0.5);
 
-  --glow-soft: 0 0 15px oklch(0.89 0.29 138 / 0.3);
-  --glow-strong: 0 0 40px oklch(0.89 0.29 138 / 0.45);
+  --glow-soft: 0 0 20px rgba(96, 165, 250, 0.22);
+  --glow-strong: 0 0 42px rgba(96, 165, 250, 0.35);
   --gradient-mesh:
-    radial-gradient(60rem 40rem at 12% -10%, oklch(0.89 0.29 138 / 0.16), transparent 60%),
-    radial-gradient(45rem 30rem at 92% 8%, oklch(0.89 0.29 138 / 0.08), transparent 60%),
-    radial-gradient(50rem 40rem at 50% 110%, oklch(0.89 0.29 138 / 0.1), transparent 65%);
+    radial-gradient(60rem 40rem at 14% -8%, rgba(23, 37, 84, 0.75), transparent 62%),
+    radial-gradient(48rem 32rem at 88% 10%, rgba(96, 165, 250, 0.11), transparent 60%),
+    radial-gradient(52rem 38rem at 50% 108%, rgba(11, 27, 66, 0.7), transparent 65%);
 }
 
 .dark {
@@ -100,11 +100,14 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--surface-1);
+    background: #050d1d;
   }
   ::-webkit-scrollbar-thumb {
-    background: oklch(0.89 0.29 138 / 0.35);
+    background: rgba(96, 165, 250, 0.32);
     border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(96, 165, 250, 0.52);
   }
 }
 
@@ -113,7 +116,7 @@
 }
 
 @utility glow-text {
-  text-shadow: 0 0 18px oklch(0.89 0.29 138 / 0.55);
+  text-shadow: 0 0 22px rgba(96, 165, 250, 0.42);
 }
 
 @utility mesh-bg {
@@ -122,30 +125,50 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, oklch(0.89 0.29 138 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.89 0.29 138 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(96, 165, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.055) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
+@utility circuit-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M0 40h48l16 16h32l16-16h48M0 120h32l16-16h48l16 16h48M40 0v32l16 16v64l-16 16v32M120 0v48l-16 16v32l16 16v48'/%3E%3Ccircle cx='48' cy='40' r='2' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Ccircle cx='112' cy='40' r='2' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Ccircle cx='48' cy='104' r='2' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Ccircle cx='112' cy='120' r='2' fill='%2360A5FA' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@utility dot-bg {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 @utility glass {
-  background-color: oklch(0.13 0 0 / 0.55);
-  backdrop-filter: blur(12px);
+  background-color: rgba(11, 27, 66, 0.48);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border);
 }
 
 @utility grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
 @keyframes pulse-dot {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 oklch(0.89 0.29 138 / 0.6);
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.55);
   }
   50% {
-    opacity: 0.7;
-    box-shadow: 0 0 0 6px oklch(0.89 0.29 138 / 0);
+    opacity: 0.75;
+    box-shadow: 0 0 0 6px rgba(96, 165, 250, 0);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
   }
 }
 

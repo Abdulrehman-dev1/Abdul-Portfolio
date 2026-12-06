@@ -1,6 +1,16 @@
 <svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="256" height="256" rx="46.5455" fill="url(#bg)" />
-  <g fill="#2CFF05" transform="translate(128 132) scale(0.86) translate(-128 -136)">
+  <rect
+    x="3"
+    y="3"
+    width="250"
+    height="250"
+    rx="44"
+    stroke="#60A5FA"
+    stroke-opacity="0.35"
+    stroke-width="4"
+  />
+  <g fill="#60A5FA" transform="translate(128 132) scale(0.86) translate(-128 -136)">
     <!-- a -->
     <path
       transform="translate(-22 0)"
@@ -23,9 +33,10 @@
     </g>
   </g>
   <defs>
-    <linearGradient id="bg" x1="0" y1="128" x2="256" y2="128" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#000000" />
-      <stop offset="1" stop-color="#062800" />
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050D1D" />
+      <stop offset="0.55" stop-color="#0B1B42" />
+      <stop offset="1" stop-color="#172554" />
     </linearGradient>
   </defs>
 </svg>

@@ -86,7 +86,7 @@ export function ScreenshotGallery({
               lastTriggerRef.current = event.currentTarget;
               setActiveIndex(index);
             }}
-            className="group glass flex flex-col overflow-hidden rounded-xl text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_0_30px_oklch(0.89_0.29_138/0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group glass flex flex-col overflow-hidden rounded-xl text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_12px_32px_rgba(23,37,84,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-1">
               <img
@@ -121,7 +121,7 @@ export function ScreenshotGallery({
               onClick={close}
             >
               <div
-                className="glass relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-primary/30 bg-surface-1 shadow-[0_0_50px_oklch(0.89_0.29_138/0.15)]"
+                className="glass relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-primary/30 bg-surface-1 shadow-[0_0_50px_rgba(23,37,84,0.75)]"
                 onClick={(event) => event.stopPropagation()}
               >
                 <div className="flex shrink-0 items-center justify-between gap-4 border-b border-primary/15 px-4 py-3 sm:px-6">

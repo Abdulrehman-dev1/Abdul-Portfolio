@@ -17,9 +17,9 @@ export function Reveal({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -37,16 +37,18 @@ export function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <Reveal className="mb-12">
-      <p className="font-mono text-xs tracking-[0.3em] text-primary/80 uppercase">
-        <span className="text-muted-foreground">{index}</span> // {title}
-      </p>
-      <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
+    <Reveal className="mb-10">
+      <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.26em] text-primary/85 uppercase">
+        <span className="h-px w-6 bg-primary/50" />
+        <span className="text-muted-foreground">{index}</span>
+        <span>// {title}</span>
+      </div>
+      <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
         {title}
         <span className="text-primary glow-text">.</span>
       </h2>
       {subtitle ? (
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {subtitle}
         </p>
       ) : null}
@@ -77,10 +79,10 @@ export function MagneticButton({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const base = cn(
-    "relative inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-mono text-sm font-semibold tracking-wide transition-colors duration-300",
+    "relative inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-mono text-xs font-semibold tracking-wide transition-all duration-300 sm:px-6 sm:py-3 sm:text-sm",
     variant === "solid"
-      ? "bg-primary text-primary-foreground hover:shadow-[0_0_35px_oklch(0.89_0.29_138/0.5)]"
-      : "border border-primary/40 text-primary hover:bg-primary/10 hover:shadow-[0_0_25px_oklch(0.89_0.29_138/0.25)]",
+      ? "bg-primary text-primary-foreground shadow-[0_0_24px_rgba(96,165,250,0.22)] hover:bg-primary/90 hover:shadow-[0_0_32px_rgba(96,165,250,0.42)]"
+      : "border border-primary/35 bg-surface-1/50 text-foreground hover:border-primary/70 hover:bg-surface-2/80 hover:text-primary hover:shadow-[0_0_24px_rgba(96,165,250,0.18)]",
     disabled && "pointer-events-none opacity-60",
     className,
   );
@@ -165,7 +167,7 @@ export function GlowCursor() {
       style={{
         x,
         y,
-        background: "radial-gradient(circle, oklch(0.89 0.29 138 / 0.16), transparent 65%)",
+        background: "radial-gradient(circle, rgba(96, 165, 250, 0.13), transparent 65%)",
       }}
     />
   );
